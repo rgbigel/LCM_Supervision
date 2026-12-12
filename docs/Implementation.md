@@ -6,7 +6,7 @@ Path: D:/Git_Repositories/LCM_Supervision/docs/Implementation.md
 Authors: Rolf, LCM_AI Engine  
 Version: 10.0.0 (LCM Baseline: 10.0.0)
 Status: Authoritative Implementation  
-Date: 2026-10-13
+Date: 2026-12-12 20:21:32  
 
 ---
 
@@ -49,3 +49,9 @@ Stores the complete state and registry of all tasks.
 
 ### `data/supervision_history.jsonl`
 Append-only log containing each cycle's execution timestamp, duration, error counts, warning counts, and summary messages.
+
+## Tools (BUG-403, 2026-12-12)
+
+| Component | What it does |
+|:---|:---|
+| `tools/Test-RepoReadiness.ps1` | Runs the standardized LCM readiness quality gates for LCM_Supervision and writes the readiness receipt (CRP-152 receipt format). |
