@@ -13,6 +13,6 @@ data/artifacts/
 data/readiness/
 
 # LCM Local Governance Link
-.agents/
+.agents
 # Python byte-code caches (BUG-377)
 __pycache__/

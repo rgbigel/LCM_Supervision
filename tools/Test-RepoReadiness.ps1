@@ -71,7 +71,7 @@ $g1Sw = [System.Diagnostics.Stopwatch]::StartNew()
 try {
   $rulesLink = Join-Path $repoRoot '.agents\rules'
   if (-not (Test-Path -LiteralPath $rulesLink)) {
-    throw ".agents/rules junction reparse point is missing"
+    throw ".agents/rules (rule link) is missing"
   }
   $catalogFile = Join-Path $repoRoot 'data\supervision_catalog.json'
   if (-not (Test-Path -LiteralPath $catalogFile)) {
@@ -79,7 +79,7 @@ try {
   }
   $catalogJson = Get-Content -LiteralPath $catalogFile -Raw -Encoding UTF8 | ConvertFrom-Json
   $g1Sw.Stop()
-  $g1Details = "Verified rules junction and supervision catalog ($($catalogJson.tasks.Count) tasks)."
+  $g1Details = "Verified rule link and supervision catalog ($($catalogJson.tasks.Count) tasks)."
   Write-Host "  Passed: $g1Details" -ForegroundColor Green
   $gates.Add([pscustomobject]@{
     id             = 1

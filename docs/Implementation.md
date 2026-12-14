@@ -4,9 +4,9 @@ Module: docs/Implementation.md
 Purpose: Code catalog, task controller parameters, runner dispatch logic, and telemetry persistence schemas for LCM_Supervision.  
 Path: D:/Git_Repositories/LCM_Supervision/docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.0
+Version: 10.8.1
 Status: Authoritative Implementation  
-Date: 2026-12-12 20:21:32  
+Date: 2026-12-14 17:44:09  
 
 ---
 
@@ -54,4 +54,4 @@ Append-only log containing each cycle's execution timestamp, duration, error cou
 
 | Component | What it does |
 |:---|:---|
-| `tools/Test-RepoReadiness.ps1` | Runs the standardized LCM readiness quality gates for LCM_Supervision and writes the readiness receipt (CRP-152 receipt format). |
+| `tools/Test-RepoReadiness.ps1` | Runs the standardized LCM readiness quality gates for LCM_Supervision and writes the readiness receipt (CRP-152 receipt format); gate 1 checks that `.agents/rules` is reachable through the rule link (`.agents`, relative symlink, BUG-407). |
