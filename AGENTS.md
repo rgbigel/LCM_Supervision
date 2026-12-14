@@ -1,4 +1,4 @@
-<!-- Governed by root LCM standard: D:\Git_Repositories\AGENTS.md -->
+<!-- Governed by root LCM standard: AGENTS.md -->
 # LCM_Supervision - LCM Governance Directive
 
 This repository is governed by the Lifecycle Model (LCM) framework.

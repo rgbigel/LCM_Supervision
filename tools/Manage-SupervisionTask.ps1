@@ -49,7 +49,7 @@ param(
   [string]$TaskJson,
 
   [Parameter(Mandatory = $false, HelpMessage = 'Root directory of the LCM multi-repository workspace.')]
-  [string]$WorkspaceRoot = 'D:\Git_Repositories',
+  [string]$WorkspaceRoot = ([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))),
 
   [Parameter(Mandatory = $false, HelpMessage = 'Displays this synopsis and usage screen.')]
   [Alias('h', '?')]

@@ -16,9 +16,9 @@
 .AUTHORS
   Rolf, LCM_AI Engine
 .VERSION
-  10.0.0
+  10.8.1
 .DATE
-  2026-11-06
+  2026-12-14
 .PARAMETER MinimalTests
   Runs fast structural, governance, and static analysis gates without triggering extended test suites.
 .PARAMETER Help
@@ -83,7 +83,7 @@ try {
   Write-Host "  Passed: $g1Details" -ForegroundColor Green
   $gates.Add([pscustomobject]@{
     id             = 1
-    name           = "Repo Structure & Junction"
+    name           = "Repo Structure & Link"
     status         = "PASSED"
     details        = $g1Details
     duration_ms    = [int]$g1Sw.ElapsedMilliseconds
@@ -95,7 +95,7 @@ try {
   Write-Host "  FAILED: $($_.Exception.Message)" -ForegroundColor Red
   $gates.Add([pscustomobject]@{
     id             = 1
-    name           = "Repo Structure & Junction"
+    name           = "Repo Structure & Link"
     status         = "FAILED"
     details        = "Repository structure check failed"
     duration_ms    = [int]$g1Sw.ElapsedMilliseconds
@@ -109,7 +109,7 @@ try {
 Write-Host "`n[Gate 2/5] Static Analysis & PSSA Governance..." -ForegroundColor Yellow
 $g2Sw = [System.Diagnostics.Stopwatch]::StartNew()
 try {
-  $incGovScript = 'D:\Git_Repositories\LCM_Inventory\tools\Test-LCMIncrementalGovernance.ps1'
+  $incGovScript = (([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))) + '\LCM_Inventory\tools\Test-LCMIncrementalGovernance.ps1')
   $govResult = & $incGovScript -RepositoryPath $repoRoot
   if (-not $govResult.Passed) {
     throw "Governance violations detected in repository: $($govResult.Violations.Count) violation(s)"
@@ -189,7 +189,7 @@ try {
 Write-Host "`n[Gate 4/5] Comment & Documentation Preservation (RULE-DOC-009)..." -ForegroundColor Yellow
 $g4Sw = [System.Diagnostics.Stopwatch]::StartNew()
 try {
-  $incGovScript = 'D:\Git_Repositories\LCM_Inventory\tools\Test-LCMIncrementalGovernance.ps1'
+  $incGovScript = (([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))) + '\LCM_Inventory\tools\Test-LCMIncrementalGovernance.ps1')
   $commentResult = & $incGovScript -RepositoryPath $repoRoot
   if (-not $commentResult.Passed) {
     throw "Comment preservation check failed"

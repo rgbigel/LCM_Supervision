@@ -2,11 +2,11 @@
 
 Module: docs/Implementation.md  
 Purpose: Code catalog, task controller parameters, runner dispatch logic, and telemetry persistence schemas for LCM_Supervision.  
-Path: D:/Git_Repositories/LCM_Supervision/docs/Implementation.md  
+Path: LCM_Supervision/docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1
+Version: 10.8.2
 Status: Authoritative Implementation  
-Date: 2026-12-14 17:44:09  
+Date: 2026-12-14 18:17:27  
 
 ---
 

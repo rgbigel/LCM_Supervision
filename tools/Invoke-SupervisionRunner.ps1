@@ -38,7 +38,7 @@ param(
   [switch]$All,
 
   [Parameter(Mandatory = $false, HelpMessage = 'Root directory of the LCM multi-repository workspace.')]
-  [string]$WorkspaceRoot = 'D:\Git_Repositories',
+  [string]$WorkspaceRoot = ([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))),
 
   [Parameter(Mandatory = $false, HelpMessage = 'Displays this synopsis and usage screen.')]
   [Alias('h', '?')]
@@ -55,7 +55,7 @@ if ($Help) {
   Write-Host "  -TaskId        Target supervision task identifier."
   Write-Host "  -TaskName      Target supervision task ShortName."
   Write-Host "  -All           Executes all active supervision tasks."
-  Write-Host "  -WorkspaceRoot Root directory of the LCM workspace (default: D:\Git_Repositories)."
+  Write-Host "  -WorkspaceRoot Root directory of the LCM workspace (default: $([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))))."
   Write-Host "  -Help (-h, -?) Displays this help message."
   exit 0
 }

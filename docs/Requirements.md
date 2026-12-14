@@ -2,11 +2,11 @@
 
 Module: docs/Requirements.md  
 Purpose: Normative requirements, task lifecycle states, and telemetry data models for LCM_Supervision.  
-Path: D:/Git_Repositories/LCM_Supervision/docs/Requirements.md  
+Path: LCM_Supervision/docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.0
+Version: 10.8.1
 Status: Authoritative Requirements  
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
