@@ -4,9 +4,9 @@ Module: docs/Implementation.md
 Purpose: Code catalog, task controller parameters, runner dispatch logic, and telemetry persistence schemas for LCM_Supervision.  
 Path: LCM_Supervision/docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.2
+Version: 10.8.3
 Status: Authoritative Implementation  
-Date: 2026-12-14 18:17:27  
+Date: 2026-12-18 20:41:28  
 
 ---
 
@@ -39,6 +39,9 @@ Single-page application rendered with Vanilla CSS and JS, supporting:
 - Metric summary cards
 - Add/Modify modal dialog
 - Windows top-right Back button
+- Errors card and Errors column count the latest run of each task (`supervision_catalog.json` counters, written by the
+  runner); the card names the earlier runs with errors, which only the Status Observations ledger lists (every run of
+  `supervision_history.jsonl`), so hub and ledger no longer seem to disagree (CRP-410 live test O13)
 
 ---
 

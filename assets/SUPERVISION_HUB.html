@@ -569,7 +569,7 @@
       <div class="metric-card" onclick="filterBySeverity('Errors')" id="card-errors">
         <div class="metric-title">Errors (🔴) <span>⚠️</span></div>
         <div class="metric-value" id="val-total-errors" style="color: var(--danger);">0</div>
-        <div class="metric-sub">Critical breaches / failures</div>
+        <div class="metric-sub" id="sub-total-errors">Latest run of each task</div>
       </div>
       <div class="metric-card" onclick="filterBySeverity('TotalObs')" id="card-obs">
         <div class="metric-title">Total Observations <span>📊</span></div>
@@ -678,7 +678,7 @@
             </th>
             <th onclick="sortTable('errors')" style="text-align: center;">
               <div style="display: flex; flex-direction: column; gap: 4px;">
-                <span>Errors (🔴)</span>
+                <span>Errors (🔴, latest run)</span>
                 <select id="col-filter-errors" class="col-filter-select" onchange="applyFilters()" onclick="event.stopPropagation()">
                   <option value="All">All</option>
                   <option value="gt0">> 0 (🔴)</option>
@@ -747,6 +747,7 @@
       <div class="modal-header">
         <h3 style="font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
           <span>📊</span> Workspace Status Observations & Telemetry Ledger
+          <span style="font-size: 12px; font-weight: 400; color: var(--text-secondary);">(every recorded run; the hub counts the latest run of each task)</span>
         </h3>
         <div style="display: flex; gap: 8px; align-items: center;">
           <button class="btn btn-primary" onclick="printObsLedger()">🖨️ Print / PDF</button>
@@ -994,6 +995,10 @@
       document.getElementById('val-active-tasks').innerText = active;
       document.getElementById('val-paused-tasks').innerText = paused;
       document.getElementById('val-total-errors').innerText = errors;
+      // CRP-410 O13: earlier runs with errors are in the ledger only; say so instead of looking error-free
+      const pastErrorRuns = (observationHistoryData || []).filter(h => h.errors > 0).length;
+      document.getElementById('sub-total-errors').innerText = 'Latest run of each task' +
+        (pastErrorRuns ? ' \u00b7 ' + pastErrorRuns + ' earlier run(s) with errors in the ledger' : '');
       document.getElementById('val-total-obs').innerText = obs;
     }
 
