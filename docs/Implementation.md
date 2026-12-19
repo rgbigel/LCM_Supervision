@@ -4,9 +4,9 @@ Module: docs/Implementation.md
 Purpose: Code catalog, task controller parameters, runner dispatch logic, and telemetry persistence schemas for LCM_Supervision.  
 Path: LCM_Supervision/docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.4
+Version: 10.8.5
 Status: Authoritative Implementation  
-Date: 2026-12-19 15:14:41  
+Date: 2026-12-19 15:34:42  
 
 ---
 
@@ -33,7 +33,8 @@ Parses output JSON, updates `data/supervision_catalog.json` with latest status/c
 
 ### 3. `assets/templates/SUPERVISION_HUB_TEMPLATE.html` / `data/artifacts/SUPERVISION_HUB.html`
 `tools/Show-Supervision.ps1` renders the hub into `data/artifacts/SUPERVISION_HUB.html` only; no copy in `scratch/`
-(child LCM_* repositories keep no `scratch/`, RULE-LCM-034; BUG-415).
+(child LCM_* repositories keep no `scratch/`, RULE-LCM-034; BUG-415). Without `-NoLaunch` it opens the hub through
+`Open-LcmStandardDisplay` (display `supervision`, served by the daemon on port 9876; BUG-417), never from disk.
 
 Single-page application rendered with Vanilla CSS and JS, supporting:
 - Multi-column sorting

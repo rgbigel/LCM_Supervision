@@ -18,8 +18,10 @@
   pwsh -File tools/Show-SupervisionHub.ps1 -NoLaunch
 
 .NOTES
-  Version: 10.8.1
+  Version: 10.8.2
   Date: 2026-12-19
+  Implementation Choices (BUG-417): without -NoLaunch the hub opens through Open-LcmStandardDisplay (display
+  supervision, served by the DO daemon on port 9876); before, Start-Process opened the artifact file from disk.
   Implementation Choices (BUG-415): the hub is written only to data/artifacts/SUPERVISION_HUB.html; the former
   second copy in LCM_Supervision/scratch/ is gone (RULE-LCM-034 / RULE-SUB-008: no scratch/ in child LCM_*
   repositories; the publish readiness check refused LCM_Supervision because of it). Version aligned from 10.0.0 to
@@ -37,7 +39,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$scriptVersion = "10.8.1"
+$scriptVersion = "10.8.2"
 $supervisionRoot = Split-Path $PSScriptRoot -Parent
 $catalogFile = Join-Path $supervisionRoot 'data\supervision_catalog.json'
 $historyFile = Join-Path $supervisionRoot 'data\supervision_history.jsonl'
@@ -100,6 +102,12 @@ $htmlContent = $htmlContent -replace 'let observationHistoryData = \[[\s\S]*?\];
 Write-Host "✓ Synchronized Supervision Hub cache & observations: $htmlFile" -ForegroundColor Green
 
 if (-not $NoLaunch) {
-  Write-Host "🚀 Launching Workspace Supervision Hub on interactive desktop..." -ForegroundColor Cyan
-  Start-Process $htmlFile
+  # BUG-417: the hub is a registered standard display; it is opened through the daemon, never from disk
+  $standardDisplayModule = Join-Path (Split-Path $supervisionRoot -Parent) 'LCM_Inventory\modules\LcmStandardDisplay.psm1'
+  if (-not (Test-Path -LiteralPath $standardDisplayModule -PathType Leaf)) {
+    throw "Standard Display launcher module is missing: $standardDisplayModule"
+  }
+  Import-Module -Name $standardDisplayModule -Force
+  Write-Host "🚀 Opening Workspace Supervision Hub through the LCM daemon..." -ForegroundColor Cyan
+  Open-LcmStandardDisplay -DisplayId supervision
 }
