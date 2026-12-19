@@ -16,6 +16,14 @@
 .EXAMPLE
   pwsh -File tools/Show-SupervisionHub.ps1
   pwsh -File tools/Show-SupervisionHub.ps1 -NoLaunch
+
+.NOTES
+  Version: 10.8.1
+  Date: 2026-12-19
+  Implementation Choices (BUG-415): the hub is written only to data/artifacts/SUPERVISION_HUB.html; the former
+  second copy in LCM_Supervision/scratch/ is gone (RULE-LCM-034 / RULE-SUB-008: no scratch/ in child LCM_*
+  repositories; the publish readiness check refused LCM_Supervision because of it). Version aligned from 10.0.0 to
+  the LCM version (RULE-REV-007 item 4).
 #>
 [CmdletBinding()]
 param(
@@ -29,7 +37,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$scriptVersion = "10.0.0"
+$scriptVersion = "10.8.1"
 $supervisionRoot = Split-Path $PSScriptRoot -Parent
 $catalogFile = Join-Path $supervisionRoot 'data\supervision_catalog.json'
 $historyFile = Join-Path $supervisionRoot 'data\supervision_history.jsonl'
@@ -41,10 +49,6 @@ if (-not (Test-Path -LiteralPath $templateFile)) {
 $artifactsDir = Join-Path $supervisionRoot 'data\artifacts'
 if (-not (Test-Path -LiteralPath $artifactsDir)) {
   New-Item -ItemType Directory -Path $artifactsDir -Force | Out-Null
-}
-$scratchDir = Join-Path $supervisionRoot 'scratch'
-if (-not (Test-Path -LiteralPath $scratchDir)) {
-  New-Item -ItemType Directory -Path $scratchDir -Force | Out-Null
 }
 $htmlFile = Join-Path $artifactsDir 'SUPERVISION_HUB.html'
 
@@ -92,7 +96,6 @@ $htmlContent = $htmlContent -replace 'let catalogData = \{[\s\S]*?\};', $injecte
 $htmlContent = $htmlContent -replace 'let observationHistoryData = \[[\s\S]*?\];', $injectedHistory
 
 [System.IO.File]::WriteAllText($htmlFile, $htmlContent, [System.Text.UTF8Encoding]::new($false))
-[System.IO.File]::WriteAllText((Join-Path $scratchDir 'SUPERVISION_HUB.html'), $htmlContent, [System.Text.UTF8Encoding]::new($false))
 
 Write-Host "✓ Synchronized Supervision Hub cache & observations: $htmlFile" -ForegroundColor Green
 

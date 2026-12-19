@@ -4,9 +4,9 @@ Module: docs/Implementation.md
 Purpose: Code catalog, task controller parameters, runner dispatch logic, and telemetry persistence schemas for LCM_Supervision.  
 Path: LCM_Supervision/docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.3
+Version: 10.8.4
 Status: Authoritative Implementation  
-Date: 2026-12-18 20:41:28  
+Date: 2026-12-19 15:14:41  
 
 ---
 
@@ -32,6 +32,9 @@ Unified runner executing tasks based on runner type:
 Parses output JSON, updates `data/supervision_catalog.json` with latest status/counters, and appends raw cycle telemetry to `data/supervision_history.jsonl`.
 
 ### 3. `assets/templates/SUPERVISION_HUB_TEMPLATE.html` / `data/artifacts/SUPERVISION_HUB.html`
+`tools/Show-Supervision.ps1` renders the hub into `data/artifacts/SUPERVISION_HUB.html` only; no copy in `scratch/`
+(child LCM_* repositories keep no `scratch/`, RULE-LCM-034; BUG-415).
+
 Single-page application rendered with Vanilla CSS and JS, supporting:
 - Multi-column sorting
 - Search negation (`!term`)
